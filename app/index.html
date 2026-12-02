@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230f1626%27/%3E%3Cg%20transform%3D%27translate%288%208%29%20scale%28.75%29%27%3E%3Cpath%20d%3D%27M32%204%20L56%2013%20V32%20C56%2047%2046%2057%2032%2061%20C18%2057%208%2047%208%2032%20V13%20Z%27%20fill%3D%27none%27%20stroke%3D%27%23f3f3ee%27%20stroke-width%3D%275%27%20stroke-linejoin%3D%27round%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2722%27%20width%3D%2730%27%20height%3D%277%27%20rx%3D%272%27%20fill%3D%27%23d93f35%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2734%27%20width%3D%2720%27%20height%3D%275%27%20rx%3D%272%27%20fill%3D%27%23f3f3ee%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2743%27%20width%3D%2712%27%20height%3D%275%27%20rx%3D%272%27%20fill%3D%27%23f3f3ee%27%20opacity%3D%27.5%27/%3E%3C/g%3E%3C/svg%3E">
 <title>ShopShield: is this checkout pushing you?</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
@@ -21,6 +22,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 nav{position:sticky;top:0;z-index:5;background:rgba(15,22,38,.92);backdrop-filter:blur(8px);border-bottom:1px dashed #ffffff33}
 nav .in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
 nav b{font:800 1.25rem Archivo,sans-serif}
+nav b.brand{display:inline-flex;align-items:center;gap:10px}
+nav b.brand .logo{flex:none}
 nav div{display:flex;gap:18px;font-size:.9rem}
 nav a{text-decoration:none;opacity:.85}
 nav a:hover{opacity:1;text-decoration:underline}
@@ -125,7 +128,7 @@ footer .disp{font-size:1.7rem;margin-bottom:8px}
 </style>
 </head>
 <body>
-<nav><div class="in"><b>ShopShield</b><div><a href="#try">Try it</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#batch">Batch audit</a></div></div></nav>
+<nav><div class="in"><b class="brand"><svg class="logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><path d="M32 4 L56 13 V32 C56 47 46 57 32 61 C18 57 8 47 8 32 V13 Z" fill="none" stroke="#f3f3ee" stroke-width="4" stroke-linejoin="round"/><rect x="17" y="22" width="30" height="7" rx="2" fill="#d93f35"/><rect x="17" y="34" width="20" height="5" rx="2" fill="#f3f3ee"/><rect x="17" y="43" width="12" height="5" rx="2" fill="#f3f3ee" opacity=".5"/></svg><span>ShopShield</span></b><div><a href="#try">Try it</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#batch">Batch audit</a></div></div></nav>
 
 <header class="hero"><div class="in">
 <div>
