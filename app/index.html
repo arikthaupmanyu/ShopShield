@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShopShield: is this checkout pushing you?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{--desk:#1f2d4a;--lit:#33476c;--paper:#f3f3ee;--ink:#1c1c1a;--mut:#6f6f67;--dot:#9a9a92;--red:#d93f35;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--desk:#0f1626;--lit:#1b2742}}
+:root[data-theme="dark"]{--desk:#0f1626;--lit:#1b2742}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--paper);font:16px/1.6 "Courier Prime",Courier,monospace}
+h1,h2,h3,.disp{font-family:Archivo,Arial,sans-serif;font-weight:800;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #6ea2ff;outline-offset:2px}
+.in{max-width:1100px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+nav{position:sticky;top:0;z-index:5;background:rgba(15,22,38,.92);backdrop-filter:blur(8px);border-bottom:1px dashed #ffffff33}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+nav b{font:800 1.25rem Archivo,sans-serif}
+nav div{display:flex;gap:18px;font-size:.9rem}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover{opacity:1;text-decoration:underline}
+@media (max-width:560px){nav div a:nth-child(n+3){display:none}}
+/* hero */
+.hero{padding:56px 0 48px;background:radial-gradient(circle at 80% 10%,var(--lit),var(--desk) 60%)}
+.hero .in{display:grid;gap:40px;align-items:center}
+@media (min-width:860px){.hero .in{grid-template-columns:1.15fr .85fr}}
+.hero h1{font-size:clamp(2.7rem,9.5vw,6rem);line-height:.92;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--red);text-decoration:underline wavy 3px;text-underline-offset:8px}
+.hero p{max-width:34em;font-size:1.05rem;margin:22px 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;min-height:48px;padding:12px 22px;border:2px solid var(--paper);background:var(--paper);color:var(--ink);font-weight:700;text-decoration:none}
+.btn.o{background:none;color:var(--paper)}
+/* mock checkout */
+.mock{background:var(--paper);color:var(--ink);padding:20px 18px;transform:rotate(1.5deg);box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:.92rem}
+.mock .r{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--dot);align-items:center}
+.mock .r:last-child{border:0}
+.tag{flex:none;border:2px solid var(--red);color:var(--red);font:800 .72rem Archivo,sans-serif;padding:1px 7px;transform:rotate(-4deg);white-space:nowrap}
+.mock h3{font-size:1.1rem;margin-bottom:6px}
+/* ticker */
+.tick{overflow:hidden;background:var(--paper);color:var(--ink);border-block:2px solid var(--ink);padding:10px 0;white-space:nowrap}
+.tick div{display:inline-block;animation:slide 40s linear infinite}
+.tick span{margin:0 18px}
+.tick span:before{content:"●";color:var(--red);margin-right:18px}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tick{overflow-x:auto}.tick div{animation:none}}
+/* sections */
+section{padding:64px 0}
+section h2{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1;letter-spacing:-.02em;margin-bottom:14px}
+.lead{max-width:36em;opacity:.85;margin:0 0 28px}
+.band{background:var(--paper);color:var(--ink)}
+.band .lead{opacity:.75}
+.steps{display:grid;gap:0;counter-reset:s}
+@media (min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps div{padding:18px 16px 18px 0;border-top:3px solid var(--ink);counter-increment:s}
+.steps div:before{content:counter(s);font:800 2.6rem/1 Archivo,sans-serif;display:block;margin-bottom:8px}
+.steps b{display:block;font-family:Archivo,sans-serif;margin-bottom:4px}
+/* analyser slip */
+.drop{filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+.slip{max-width:580px;margin:0 auto;background:var(--paper);color:var(--ink);padding:28px 22px 58px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.slip h2{font-size:1.1rem;letter-spacing:0;margin:0 0 8px}
+hr{border:0;border-top:2px dashed var(--dot);margin:18px 0}
+.row{display:flex;align-items:flex-end;gap:6px;margin-bottom:4px}
+.row i{flex:1;min-width:12px;border-bottom:2px dotted var(--dot);transform:translateY(-5px)}
+.row .v{text-align:right;max-width:58%}
+textarea{width:100%;min-height:96px;background:transparent;color:inherit;font:inherit;font-size:16px;border:2px dashed var(--dot);padding:10px;resize:vertical;border-radius:0}
+.chips{margin-top:10px}
+.chips button,.seg button{border:1px dashed var(--mut);background:none;font-size:.82rem;padding:8px 10px;margin:0 6px 6px 0;text-align:left;color:var(--ink)}
+.seg{font-size:.85rem;margin:6px 0 4px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper);border:1px solid var(--ink)}
+.go{display:block;width:100%;margin-top:10px;min-height:46px;border:0;background:var(--ink);color:var(--paper);font-weight:700}
+.res.feed{overflow:hidden;animation:feed .9s steps(16) both}
+@keyframes feed{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@media (prefers-reduced-motion:reduce){.res.feed{animation:none}}
+mark{background:var(--ink);color:var(--paper);padding:0 2px}
+.txt{overflow-wrap:anywhere}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px}
+.total b{font:800 clamp(3rem,14vw,3.8rem)/1 Archivo,sans-serif}
+.total small{font-size:1rem;font-weight:500;color:var(--mut)}
+.stamp{display:inline-block;border:3px solid var(--c);color:var(--c);padding:2px 12px;font:800 1.1rem Archivo,sans-serif;transform:rotate(-5deg);margin:4px 0 12px}
+.fine{font-size:.8rem;color:var(--mut)}
+summary{cursor:pointer;font-weight:700;padding:6px 0}
+.pb{display:flex;justify-content:space-between;gap:8px;font-size:.88rem}
+/* results */
+.bars{display:grid;gap:10px;max-width:640px;margin-bottom:26px}
+.b2{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center}
+.b2 div{height:18px;background:#ffffff1f}
+.b2 i{display:block;height:100%;background:var(--paper)}
+.b2.hl i{background:var(--red)}
+.b2 b{text-align:right}
+.cols{display:grid;gap:36px}
+@media (min-width:860px){.cols{grid-template-columns:1fr 1fr}}
+.note{font-size:.88rem;opacity:.8;max-width:36em}
+/* batch */
+.band textarea{border-color:var(--ink);min-height:130px}
+.band .go{max-width:240px;display:inline-block;margin-right:8px}
+.go.o{background:none;color:var(--ink);border:2px solid var(--ink)}
+.br{display:grid;grid-template-columns:28px 1fr 190px 40px;gap:10px;padding:9px 0;border-bottom:1px dashed var(--dot);align-items:start}
+.br span:nth-child(2){overflow-wrap:anywhere}
+@media (max-width:640px){.br{grid-template-columns:24px 1fr 38px}.br span:nth-child(3){grid-column:2/4;color:var(--mut);font-size:.85rem}}
+.lim{columns:2 280px;column-gap:40px;padding-left:1.3em}
+.lim li{break-inside:avoid;margin-bottom:12px}
+.cta2{background:#c2352d;color:#fff}
+.cta2 h2{font-size:clamp(2.2rem,8vw,4.6rem)}
+.cta2 .btn{background:#fff;color:#1c1c1a;border-color:#fff}
+.cta2 .btn.o{background:none;color:#fff}
+footer{padding:56px 0 28px;border-top:2px dashed #ffffff44;font-size:.9rem;overflow:hidden}
+.fg{display:grid;gap:28px}
+@media (min-width:860px){.fg{grid-template-columns:1.6fr 1fr 1fr 1fr}}
+@media (min-width:480px) and (max-width:859px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
+footer h4{font:800 .95rem Archivo,sans-serif;margin:0 0 10px}
+footer a,footer .fg span{display:block;opacity:.8;text-decoration:none;margin-bottom:6px}
+footer a{padding:2px 0}
+footer a:hover{opacity:1;text-decoration:underline}
+footer .disp{font-size:1.7rem;margin-bottom:8px}
+.fs{opacity:.8;max-width:26em}
+.badge{display:inline-block;border:1px dashed #ffffff88;padding:3px 10px;font-size:.78rem}
+.mega{font:800 clamp(3rem,17vw,11rem)/.9 Archivo,sans-serif;letter-spacing:-.04em;opacity:.07;margin:34px 0 10px;white-space:nowrap;user-select:none}
+.fb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.82rem;opacity:.7;border-top:1px dashed #ffffff33;padding-top:14px}
+@media (max-width:480px){.slip{padding:22px 16px 52px}.row i{display:none}.row{justify-content:space-between}.row .v{max-width:55%}.b2{grid-template-columns:110px 1fr 40px}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>ShopShield</b><div><a href="#try">Try it</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#batch">Batch audit</a></div></div></nav>
+
+<header class="hero"><div class="in">
+<div>
+<h1>Is this checkout <em>pushing</em> you?</h1>
+<p>ShopShield reads checkout text and flags fake urgency, hidden fees and guilt-trip buttons. It also shows the exact words that gave them away.</p>
+<div class="cta"><a class="btn" href="#try">Check a line</a><a class="btn o" href="#batch">Audit many lines</a></div>
+</div>
+<div class="mock" aria-label="Example checkout with flagged lines">
+<h3>Your cart</h3>
+<div class="r"><span>Wireless earbuds</span><span>₹1,499</span></div>
+<div class="r"><span>Hurry! Only 2 left</span><span class="tag">Fake urgency</span></div>
+<div class="r"><span>Protection plan added to your order</span><span class="tag">Sneaking</span></div>
+<div class="r"><span>No thanks, I don’t like saving money</span><span class="tag">Confirmshaming</span></div>
+</div>
+</div></header>
+
+<div class="tick" aria-hidden="true"><div><span>Only 2 left</span><span>Convenience fee added</span><span>Offer ends in 09:59</span><span>No thanks, I hate saving money</span><span>Protection plan added</span><span>5 people are viewing this</span><span>Handling charges ₹29</span><span>Only 2 left</span><span>Convenience fee added</span><span>Offer ends in 09:59</span><span>No thanks, I hate saving money</span><span>Protection plan added</span><span>5 people are viewing this</span><span>Handling charges ₹29</span></div></div>
+
+<section id="try"><div class="in">
+<h2>Try it on a real line</h2>
+<p class="lead">Paste any checkout text, or tap an example. The result prints like a receipt.</p>
+<div class="drop"><div class="slip">
+<h2>Your checkout line</h2>
+<textarea id="inp" aria-label="Checkout text" placeholder="Type or paste here"></textarea>
+<div class="chips" id="chips"></div>
+<div class="seg" id="seg">Model: <button data-m="Logistic Regression" aria-pressed="true">Logistic Regression</button><button data-m="Naive Bayes" aria-pressed="false">Naive Bayes</button></div>
+<button class="go" id="go">Print result</button>
+<div id="out" aria-live="polite"></div>
+</div></div>
+</div></section>
+
+<section id="how" class="band"><div class="in">
+<h2>How a score is made</h2>
+<p class="lead">No black box. Four plain steps, and you can see the words that mattered.</p>
+<div class="steps">
+<div><b>Clean</b>Prices, times and numbers become placeholders, so “only 2 left” and “only 5 left” look alike.</div>
+<div><b>Weigh</b>Every word and every group of two or three words gets a TF-IDF weight.</div>
+<div><b>Decide</b>Logistic Regression or Naive Bayes picks one of four categories.</div>
+<div><b>Score</b>100 minus the chance the text is clean. Up to 30 low, 31 to 60 moderate, above 60 high.</div>
+</div>
+</div></section>
+
+<section id="results"><div class="in">
+<h2>How well does it work?</h2>
+<p class="lead">Macro-F1 on 370 held-out rows of the public ec-darkpattern data. Higher is better, 1.0 is perfect.</p>
+<div class="cols">
+<div><h3 style="margin-bottom:12px">Models compared</h3><div class="bars" id="b1"></div></div>
+<div><h3 style="margin-bottom:12px">Per category (Logistic Regression)</h3><div class="bars" id="b2"></div></div>
+</div>
+<p class="note">Sneaking started with only 12 public examples and scored 0. Adding 79 written examples lifted it to about 0.29, but the test set has only 3 real sneaking rows, so treat that number with care. The India test set will tell us more.</p>
+</div></section>
+
+<section id="batch" class="band"><div class="in">
+<h2>Audit many lines at once</h2>
+<p class="lead">One checkout line per row, up to 30. For auditors who need a first-level screen.</p>
+<textarea id="bin" aria-label="Lines to audit"></textarea>
+<p style="margin-top:12px"><button class="go" id="bgo">Audit all lines</button><button class="go o" id="bcsv">Download CSV</button></p>
+<div id="bout"></div>
+</div></section>
+
+<section class="cta2"><div class="in"><h2>Spot the push before you pay.</h2><p class="lead">Paste a line, or audit a whole checkout in one go.</p><div class="cta"><a class="btn" href="#try">Check a line</a><a class="btn o" href="#batch">Audit many lines</a></div></div></section>
+
+<footer><div class="in">
+<div class="fg">
+<div><div class="disp">ShopShield</div><p class="fs">Checkout text audit. Flags fake urgency, hidden fees and guilt-trip buttons, and shows the words that gave them away.</p><small class="badge">Mapped to CCPA Dark Pattern Guidelines, 2023</small></div>
+<div><h4>Product</h4><a href="#try">Check a line</a><a href="#batch">Batch audit</a><a href="#how">How it works</a><a href="#results">Results</a></div>
+<div><h4>Built with</h4><span>Python</span><span>scikit-learn</span><span>TF-IDF n-grams</span><span>Flask</span></div>
+<div><h4>Built by</h4><span>Ariktha Upmanyu</span><span>Dimpal</span><span>Arti Saraswat</span><span>Prachi Baghel</span></div>
+</div>
+<div class="mega" aria-hidden="true">ShopShield</div>
+<div class="fb"><span>B.Tech CSE (AI &amp; ML), GLA University, Mathura · 2026–27</span><span><i>Checks wording, not facts. Decision support, not legal advice.</i></span></div>
+</div></footer>
+
+<script>
+const EX=["Hurry! Only 2 left, offer ends in 09:59","No thanks, I don’t like saving money","Protection plan added to your order","Your order will arrive on Monday"];
+/* Replace these with your own numbers from train.py */
+const RES={models:[["Majority guess",0.19],["NB + extra examples",0.73],["LR (public data only)",0.73],["LR + extra examples",0.81]],cls:[["Clean",0.98],["Confirmshaming",0.98],["Urgency",0.98],["Sneaking",0.29]]};
+const CL={u:{n:"Fake urgency or scarcity",c:"False urgency",w:"can you check this is true?"},c:{n:"Confirmshaming",c:"Confirmshaming",w:"guilt on the decline button"},s:{n:"Sneaking or hidden fees",c:"Basket sneaking, drip pricing",w:"a charge you didn’t ask for"},k:{n:"Clean",c:"None",w:""}};
+const PN={u:"Urgency",s:"Sneaking",c:"Confirmshaming",k:"Clean"};
+const L2K={urgency_scarcity:"u",sneaking:"s",confirmshaming:"c",clean:"k"};
+const RX={
+u:/hurry!?|only \d+ (?:items? |pieces? )?left|offer ends[ \w:]*|ends? (?:in|soon)[ \d:]*|\d+ people (?:are )?(?:viewing|watching)[\w ]*|selling fast|last chance/gi,
+c:/no,? thanks[^.!?]*|i (?:don['’]t|do not|prefer|hate)[^.!?,]*money[^.!?]*/gi,
+s:/(?:protection|warranty|insurance|premium|membership|gift wrap|care)[\w ]*? added[\w ]*|convenience fee[\w ₹$.]*|handling (?:fee|charges?)[\w ₹$.]*|platform fee[\w ₹$.]*|added to your (?:order|cart|booking)/gi};
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const band=s=>s>60?["High risk","#c2352d"]:s>30?["Moderate risk","#b8690b"]:["Low risk","#3d6b4a"];
+const show_ph=p=>p.replace(/numtok/g,"[number]").replace(/timetok/g,"[time]").replace(/pricetok/g,"[price]");
+let model="Logistic Regression",timer=null,rows=[];
+const $=id=>document.getElementById(id),inp=$("inp"),out=$("out");
+
+function mkProbs(k,s){const pc=(100-s)/100,P={u:0,s:0,c:0,k:pc},o=["u","s","c"].filter(x=>x!==k);
+if(k==="k")o.forEach(x=>P[x]=(1-pc)/3);else{P[k]=s/100*.9;o.forEach(x=>P[x]=(1-P[k]-pc)/2)}return P}
+function demo(t){let best=null;for(const k in RX){const ms=[...t.matchAll(RX[k])].map(m=>({s:m.index,e:m.index+m[0].length,t:m[0].trim()}));if(ms.length&&(!best||ms.length>best.ms.length))best={k,ms}}
+const k=best?best.k:"k",score=best?Math.min(99,62+12*best.ms.length):9;
+return{k,ms:best?best.ms:[],flagged:best?best.ms.map(m=>m.t):[],score,P:mkProbs(k,score),live:false}}
+function fromModel(t,d){const W=new Set();d.triggers.forEach(p=>p.split(" ").forEach(w=>W.add(w)));const k=L2K[d.label],ms=[],P={};
+for(const l in d.probs)P[L2K[l]]=d.probs[l];
+if(k!=="k")for(const m of t.matchAll(/[\p{L}'’]+|\d[\d:.,]*/gu)){const w=m[0].toLowerCase().replace(/’/g,"'"),b=w.split("'")[0];
+const num=/^\d/.test(w)&&(W.has(w.includes(":")?"timetok":"numtok")||W.has("pricetok"));
+if(W.has(w)||(b.length>2&&W.has(b))||num)ms.push({s:m.index,e:m.index+m[0].length,t:m[0]})}
+return{k,ms,flagged:d.triggers.map(show_ph),score:d.deception_score,P,live:true}}
+async function check(t){try{const c=new AbortController();setTimeout(()=>c.abort(),4000);
+const r=await fetch("/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t,model}),signal:c.signal});
+if(!r.ok)throw 0;return fromModel(t,await r.json())}catch(e){return demo(t)}}
+function seg(t,ms){let o="",p=0;for(const m of ms.slice().sort((a,b)=>a.s-b.s)){if(m.s<p)continue;o+=esc(t.slice(p,m.s))+"<mark>"+esc(t.slice(m.s,m.e))+"</mark>";p=m.e}return o+esc(t.slice(p))}
+function tick(n,to){if(matchMedia("(prefers-reduced-motion: reduce)").matches){n.textContent=to;return}const s=performance.now();(function f(x){const p=Math.min(1,(x-s)/700);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s)}
+const bar=p=>{const n=Math.round(p*10);return"█".repeat(n)+"░".repeat(10-n)};
+
+function render(t,a,feed){const b=band(a.score),C=CL[a.k];
+const probs=Object.keys(a.P).sort((x,y)=>a.P[y]-a.P[x]).map(k=>`<div class="pb"><span>${PN[k]}</span><span>${bar(a.P[k])} ${Math.round(a.P[k]*100)}%</span></div>`).join("");
+out.innerHTML=`<div class="res${feed?" feed":""}"><hr><h2>Your text</h2><p class="txt">${seg(t,a.ms)}</p><h2>Flagged</h2>${a.flagged.length?a.flagged.map(x=>`<div class="row"><span>${esc(x)}</span><i></i><span class="v">${C.w}</span></div>`).join(""):"<p>Nothing flagged.</p>"}<hr><div class="row"><span>Category</span><i></i><span class="v">${C.n}</span></div><div class="row"><span>CCPA 2023 pattern</span><i></i><span class="v">${C.c}</span></div><div class="total"><span>Deception score</span><b><span id="sc">0</span><small>/100</small></b></div><span class="stamp" style="--c:${b[1]}">${b[0]}</span><details><summary>How sure is it?</summary>${probs}</details><p class="fine" style="margin-top:10px">${a.live?"Scored by the trained model.":"Demo rules, not the trained model."} A wording check, not a legal ruling.</p></div>`;
+tick($("sc"),a.score)}
+async function run(feed){const t=inp.value.trim()||EX[0];render(t,await check(t),feed)}
+$("chips").innerHTML=EX.map((e,i)=>`<button data-i="${i}">${esc(e)}</button>`).join("");
+$("chips").onclick=e=>{const i=e.target.dataset.i;if(i!=null){inp.value=EX[i];run(true)}};
+$("seg").onclick=e=>{const m=e.target.dataset.m;if(!m)return;model=m;document.querySelectorAll("#seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==m));run(false)};
+$("go").onclick=()=>run(true);
+inp.onkeydown=e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run(true)}};
+inp.oninput=()=>{clearTimeout(timer);if(inp.value.trim().length>3)timer=setTimeout(()=>run(false),700)};
+
+const bars=(id,d,hl)=>{$(id).innerHTML=d.map((r,i)=>`<div class="b2${hl&&i==d.length-1?" hl":""}"><span>${r[0]}</span><div><i style="width:${Math.max(r[1]*100,1)}%"></i></div><b>${r[1].toFixed(2)}</b></div>`).join("")};
+bars("b1",RES.models,true);bars("b2",RES.cls,false);
+
+$("bin").value=EX.concat(["Convenience fee ₹49 added","Only 3 people are viewing this item","Select delivery address","No, I don’t want free delivery"]).join("\n");
+$("bgo").onclick=async()=>{const ls=$("bin").value.split("\n").map(s=>s.trim()).filter(Boolean).slice(0,30);rows=[];
+for(const t of ls){const a=await check(t),b=band(a.score);rows.push([t,CL[a.k].n,a.score,b[0],b[1]])}
+$("bout").innerHTML=rows.map((r,i)=>`<div class="br"><span>${i+1}</span><span>${esc(r[0])}</span><span>${r[1]}</span><b style="color:${r[4]}">${r[2]}</b></div>`).join("")};
+$("bcsv").onclick=()=>{if(!rows.length)return;const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+const csv="text,category,score,risk\n"+rows.map(r=>[q(r[0]),q(r[1]),r[2],q(r[3])].join(",")).join("\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="shopshield_audit.csv";a.click()};
+inp.value=EX[0];run(false);$("bgo").onclick();
+</script>
+</body>
+</html>
